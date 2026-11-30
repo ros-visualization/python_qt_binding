@@ -101,7 +101,6 @@ find_program(python_qt_binding_QMAKE_EXECUTABLE
 # :type SIP_FILE: string
 #
 # The following options can be used to override the default behavior:
-#   SIP_CONFIGURE: (IGNORED) Retained for CMake API compatibility only.
 #   SOURCE_DIR: the source dir (default: ${PROJECT_SOURCE_DIR}/src)
 #   LIBRARY_DIR: the library dir (default: ${PROJECT_SOURCE_DIR}/src)
 #   BINARY_DIR: the binary dir (default: ${PROJECT_BINARY_DIR})
@@ -111,13 +110,9 @@ find_program(python_qt_binding_QMAKE_EXECUTABLE
 #   DEPENDENCIES: target dependencies
 #
 function(build_sip_binding PROJECT_NAME SIP_FILE)
-    cmake_parse_arguments(sip "" "SIP_CONFIGURE;SOURCE_DIR;LIBRARY_DIR;BINARY_DIR" "DEPENDS;DEPENDENCIES" ${ARGN})
+    cmake_parse_arguments(sip "" "SOURCE_DIR;LIBRARY_DIR;BINARY_DIR" "DEPENDS;DEPENDENCIES" ${ARGN})
     if(sip_UNPARSED_ARGUMENTS)
         message(WARNING "build_sip_binding(${PROJECT_NAME}) called with unused arguments: ${sip_UNPARSED_ARGUMENTS}")
-    endif()
-
-    if(sip_SIP_CONFIGURE)
-        message(WARNING "SIP_CONFIGURE argument is deprecated and ignored. CMake now handles configuration natively.")
     endif()
 
     # set default values for optional arguments
